@@ -1,0 +1,29 @@
+[package]
+name = "viper-nemesis-system"
+description = "Shadow-of-Mordor-style persistent Nemesis System for GTA VI: named Leonida rival Captains with persistent traits, weaknesses, emergent killer promotions, dynamic ambushes, memory-aware speech bubbles, cheat-death comebacks, and Vendetta Hunt missions."
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+authors = ["VIper Community", "bobinson"]
+publish = false
+
+[workspace]
+
+[lib]
+name = "viper_nemesis"
+crate-type = ["cdylib"]
+
+[dependencies]
+viper = { git = "https://github.com/viper-community/viper", rev = "a4fb9fa03e192ad88b45c4a10bcee191e778f193" }
+viper-rt = { git = "https://github.com/viper-community/viper", rev = "a4fb9fa03e192ad88b45c4a10bcee191e778f193" }
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+opt-level = "s"
+lto = true
+codegen-units = 1
+debug = false
+strip = true

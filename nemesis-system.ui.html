@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Leonida Nemesis Settings</title>
+<style>
+  :root {
+    --surface: rgba(255, 255, 255, 0.04);
+    --border: rgba(255, 255, 255, 0.09);
+    --border-hi: rgba(255, 255, 255, 0.18);
+    --text: #f4f6fb;
+    --text-dim: #9aa4bf;
+    --text-muted: #687391;
+    --pink: #ff3e8a;
+    --amber: #ff9a44;
+    --cyan: #22d3ee;
+    --green: #34d399;
+    --red: #f87171;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: transparent;
+    color: var(--text);
+    font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    padding: 2px;
+  }
+  .stack { display: flex; flex-direction: column; gap: 12px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 13px 14px;
+  }
+  .section-title {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--cyan);
+    margin-bottom: 10px;
+  }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .label-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .label-row label { font-size: 12px; font-weight: 600; color: var(--text); }
+  .val {
+    font-size: 11.5px;
+    font-weight: 600;
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    color: var(--amber);
+  }
+  input[type="range"] { width: 100%; accent-color: var(--pink); cursor: pointer; }
+  input[type="checkbox"] { accent-color: var(--pink); width: 15px; height: 15px; cursor: pointer; }
+  input[type="text"] {
+    width: 100%;
+    max-width: 200px;
+    background: rgba(10, 12, 19, 0.85);
+    border: 1px solid var(--border-hi);
+    border-radius: 8px;
+    color: var(--text);
+    padding: 7px 9px;
+    font-size: 12.5px;
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    outline: none;
+  }
+  input[type="text"]:focus { border-color: var(--pink); }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; cursor: pointer; }
+  .hint { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .btn-danger {
+    background: rgba(248, 113, 113, 0.14);
+    border: 1px solid rgba(248, 113, 113, 0.45);
+    border-radius: 8px;
+    color: #fecaca;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .btn-danger:hover { background: rgba(248, 113, 113, 0.25); border-color: var(--red); }
+  .btn-danger.armed { background: rgba(248, 113, 113, 0.32); border-color: var(--red); color: #fff; }
+  .status { font-size: 12px; color: var(--text-muted); }
+  .status.ok { color: var(--green); }
+</style>
+</head>
+<body>
+<div class="stack">
+  <div class="card">
+    <div class="section-title">Nemesis Tuning</div>
+    <div class="grid">
+      <div class="field">
+        <div class="label-row">
+          <label for="ambushInterval">Ambush Frequency</label>
+          <span id="ambushIntervalVal" class="val">4m 0s</span>
+        </div>
+        <input id="ambushInterval" type="range" min="60" max="900" step="30" value="240" />
+        <div class="hint">Time between dynamic freeroam ambushes (never during cutscenes or missions).</div>
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <label for="cheatDeathChance">Cheat-Death Chance</label>
+          <span id="cheatDeathChanceVal" class="val">40%</span>
+        </div>
+        <input id="cheatDeathChance" type="range" min="0" max="100" step="5" value="40" />
+        <div class="hint">Odds a defeated Nemesis survives and returns later as a Scarred rival.</div>
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <label for="maxActive">Max Active Nemeses</label>
+          <span id="maxActiveVal" class="val">10</span>
+        </div>
+        <input id="maxActive" type="range" min="4" max="12" step="1" value="10" />
+        <div class="hint">Active Captains, Lieutenants, and Enforcers maintained across Leonida.</div>
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <label for="bountyMult">Bounty Multiplier</label>
+          <span id="bountyMultVal" class="val">100%</span>
+        </div>
+        <input id="bountyMult" type="range" min="25" max="400" step="25" value="100" />
+        <div class="hint">Scales cash bounties earned when taking down Nemesis rivals.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Behavior &amp; Presentation</div>
+    <label class="row">
+      <div><strong>Mod Enabled</strong><div class="hint">Master switch for dynamic ambushes and emergent promotions.</div></div>
+      <input id="enabled" type="checkbox" checked />
+    </label>
+    <label class="row">
+      <div><strong>Emergent Killer Promotions</strong><div class="hint">Promotes ordinary hostile NPCs who down you into named Nemesis Captains.</div></div>
+      <input id="emergentPromotions" type="checkbox" checked />
+    </label>
+    <label class="row">
+      <div><strong>World-Space Speech Bubbles</strong><div class="hint">Nemeses shout memory-aware taunts referencing your last fight, kills, and scars.</div></div>
+      <input id="speechBubbles" type="checkbox" checked />
+    </label>
+    <label class="row">
+      <div><strong>Dramatic Entrance &amp; Promotion Banners</strong><div class="hint">Shows big on-screen banners when a Nemesis ambushes, gets promoted, or falls.</div></div>
+      <input id="bigBanners" type="checkbox" checked />
+    </label>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Hotkey &amp; Hierarchy Maintenance</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+      <div>
+        <strong>Nemesis Hierarchy Menu Key</strong>
+        <div class="hint">Default is <code>Alt+N</code> (also rebindable in Key Bindings or via Controller Pad Menu).</div>
+      </div>
+      <input id="menuKey" type="text" placeholder="Alt+N" />
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div>
+        <strong>Reset Nemesis Hierarchy</strong>
+        <div class="hint">Wipes all saved rivals and generates a fresh hierarchy on next launch (you can also reset live in-game).</div>
+      </div>
+      <button id="resetBtn" type="button" class="btn-danger">Reset Hierarchy On Next Launch</button>
+    </div>
+  </div>
+
+  <span id="status" class="status">Saved to <code>mods/viper_nemesis.toml</code></span>
+</div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  let cfg = { keys: {}, mod: {} };
+
+  function num(v, def, min, max) {
+    const n = Number(v);
+    return Number.isFinite(n) ? Math.min(max, Math.max(min, Math.round(n))) : def;
+  }
+
+  function parseBool(v, def) {
+    if (v === undefined || v === null || v === "") return def;
+    const s = String(v).trim().toLowerCase();
+    if (s === "true" || s === "1" || s === "yes" || s === "on") return true;
+    if (s === "false" || s === "0" || s === "no" || s === "off") return false;
+    return def;
+  }
+
+  function fmtSecs(secs) {
+    const m = Math.floor(secs / 60);
+    const s = secs % 60;
+    return m > 0 ? `${m}m ${s}s` : `${s}s`;
+  }
+
+  function updateReadouts() {
+    $("ambushIntervalVal").textContent = fmtSecs(Number($("ambushInterval").value));
+    $("cheatDeathChanceVal").textContent = `${$("cheatDeathChance").value}%`;
+    $("maxActiveVal").textContent = $("maxActive").value;
+    $("bountyMultVal").textContent = `${$("bountyMult").value}%`;
+    const armed = parseBool(cfg.mod.reset_hierarchy, false);
+    const btn = $("resetBtn");
+    btn.classList.toggle("armed", armed);
+    btn.textContent = armed ? "Reset Armed (Click To Cancel)" : "Reset Hierarchy On Next Launch";
+  }
+
+  function render(parsed) {
+    cfg = {
+      ...(parsed || {}),
+      keys: { ...((parsed && parsed.keys) || {}) },
+      mod: { ...((parsed && parsed.mod) || {}) },
+    };
+    $("menuKey").value = cfg.keys.menu ?? "Alt+N";
+    $("enabled").checked = parseBool(cfg.mod.enabled, true);
+    $("emergentPromotions").checked = parseBool(cfg.mod.emergent_promotions, true);
+    $("speechBubbles").checked = parseBool(cfg.mod.speech_bubbles, true);
+    $("bigBanners").checked = parseBool(cfg.mod.big_banners, true);
+    $("ambushInterval").value = String(num(cfg.mod.ambush_interval_secs, 240, 60, 900));
+    $("cheatDeathChance").value = String(num(cfg.mod.cheat_death_chance_pct, 40, 0, 100));
+    $("maxActive").value = String(num(cfg.mod.max_active_nemeses, 10, 4, 12));
+    $("bountyMult").value = String(num(cfg.mod.bounty_multiplier_pct, 100, 25, 400));
+    updateReadouts();
+  }
+
+  async function save() {
+    const mk = $("menuKey").value.trim();
+    if (mk) cfg.keys.menu = mk;
+    else delete cfg.keys.menu;
+    cfg.mod.enabled = $("enabled").checked;
+    cfg.mod.emergent_promotions = $("emergentPromotions").checked;
+    cfg.mod.speech_bubbles = $("speechBubbles").checked;
+    cfg.mod.big_banners = $("bigBanners").checked;
+    cfg.mod.ambush_interval_secs = num($("ambushInterval").value, 240, 60, 900);
+    cfg.mod.cheat_death_chance_pct = num($("cheatDeathChance").value, 40, 0, 100);
+    cfg.mod.max_active_nemeses = num($("maxActive").value, 10, 4, 12);
+    cfg.mod.bounty_multiplier_pct = num($("bountyMult").value, 100, 25, 400);
+    if (window.viperMod && window.viperMod.saveParsed) {
+      await window.viperMod.saveParsed(cfg);
+      const st = $("status");
+      st.textContent = "Saved.";
+      st.className = "status ok";
+      setTimeout(() => {
+        st.innerHTML = "Saved to <code>mods/viper_nemesis.toml</code>";
+        st.className = "status";
+      }, 1800);
+    }
+  }
+
+  $("resetBtn").addEventListener("click", () => {
+    cfg.mod.reset_hierarchy = !parseBool(cfg.mod.reset_hierarchy, false);
+    updateReadouts();
+    save();
+  });
+
+  for (const id of ["ambushInterval", "cheatDeathChance", "maxActive", "bountyMult"]) {
+    $(id).addEventListener("input", updateReadouts);
+    $(id).addEventListener("change", save);
+  }
+  for (const id of ["enabled", "emergentPromotions", "speechBubbles", "bigBanners", "menuKey"]) {
+    $(id).addEventListener("change", save);
+  }
+
+  render({ keys: {}, mod: {} });
+  if (window.viperMod) {
+    if (window.viperMod.getParsed) window.viperMod.getParsed().then(render);
+    if (window.viperMod.onConfig) window.viperMod.onConfig((_raw, parsed) => parsed ? render(parsed) : window.viperMod.getParsed().then(render));
+  }
+</script>
+</body>
+</html>

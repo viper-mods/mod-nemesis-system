@@ -1,0 +1,8 @@
+# What the VIper marketplace needs to know about this mod. The version is the one in Cargo.toml.
+id = "nemesis-system"
+dll = "viper_nemesis.dll"
+name = "Leonida Nemesis"
+description = "Shadow-of-Mordor-style persistent Nemesis System for GTA VI! Tracks a persistent hierarchy of 10 named Captains, Lieutenants, and Enforcers across Leonida's factions (Polilla Negra Cartel, Final Chapter MC Bikers, Cash City Street Crew, and Kolt & Associates Corrupt/Mercs), saved across sessions. Every rival has a consistent GTA VI ped model, weapon loadout, Power Rank (1-10), real combat Strengths (Armored, Sharpshooter, Ambush Master, Bulletproof Vest, Fireproof, Explosion Resistant, Relentless) and exploitable Weaknesses (Fear of Fire, Headshot Vulnerable, Fragile to Explosives, Solo Duelist, Melee Vulnerable, Cowardly When Hurt), plus full encounter history. Enemies who kill you or escape gunfights get promoted into named Nemesis Captains; active rivals ambush you on foot or in muscle car/SUV crews with dramatic banners, red map blips, and memory-aware world-space speech bubbles referencing your last fight; defeated rivals can cheat death and return Scarred and stronger! Open the Nemesis Hierarchy Menu (default Alt+N, rebindable) to inspect dossiers and launch Mark & Hunt Vendetta missions for cash bounties. Automatically pauses ambushes during cutscenes and story missions. Includes a VIper Launcher settings UI."
+license = "GPL-3.0-or-later"
+abi = 2
+ui = "nemesis-system.ui.html"
